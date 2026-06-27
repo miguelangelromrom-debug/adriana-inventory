@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Movimientos{% endblock %}
+{% block page_title %}<i class="bi bi-arrow-left-right me-2" style="color:#e94560;"></i>Movimientos de Inventario{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{{ url_for('movements.create') }}" class="btn text-white fw-semibold"
+     style="background:#e94560;border:none;border-radius:10px;">
+    <i class="bi bi-plus-lg me-1"></i>Registrar movimiento
+  </a>
+</div>
+<div class="card border-0 shadow-sm" style="border-radius:14px;">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>#</th><th>Tipo</th><th>Producto</th><th>Cantidad</th><th>Origen</th><th>Destino</th><th>Notas</th><th>Fecha</th></tr>
+        </thead>
+        <tbody>
+        {% for m in movimientos %}
+        <tr>
+          <td class="text-muted">{{ m.id }}</td>
+          <td>
+            {% if m.movement_type == 'entrada' %}
+              <span class="badge badge-ok"><i class="bi bi-arrow-down-circle me-1"></i>Entrada</span>
+            {% elif m.movement_type == 'salida' %}
+              <span class="badge badge-critico"><i class="bi bi-arrow-up-circle me-1"></i>Salida</span>
+            {% else %}
+              <span class="badge badge-advertencia"><i class="bi bi-arrow-left-right me-1"></i>Transferencia</span>
+            {% endif %}
+          </td>
+          <td class="fw-medium">{{ m.product.name }}</td>
+          <td>{{ m.quantity }}</td>
+          <td class="text-muted">{{ m.origin_warehouse.name if m.origin_warehouse else '—' }}</td>
+          <td class="text-muted">{{ m.dest_warehouse.name if m.dest_warehouse else '—' }}</td>
+          <td><small class="text-muted">{{ m.notes or '—' }}</small></td>
+          <td><small class="text-muted">{{ m.created_at.strftime('%d/%m/%Y %H:%M') }}</small></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted py-4">Sin movimientos registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

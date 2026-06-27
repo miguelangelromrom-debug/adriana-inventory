@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Almacenes{% endblock %}
+{% block page_title %}<i class="bi bi-building me-2" style="color:#e94560;"></i>Almacenes{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{{ url_for('warehouses.create') }}" class="btn text-white fw-semibold"
+     style="background:#e94560;border:none;border-radius:10px;">
+    <i class="bi bi-plus-lg me-1"></i>Nuevo almacén
+  </a>
+</div>
+<div class="row g-3">
+{% for w in almacenes %}
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100" style="border-radius:14px;">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div style="width:44px;height:44px;background:#e3f2fd;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+            <i class="bi bi-building text-primary fs-5"></i>
+          </div>
+          <div>
+            <div class="fw-bold">{{ w.name }}</div>
+            <small class="text-muted"><i class="bi bi-geo-alt me-1"></i>{{ w.location or 'Sin ubicación' }}</small>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{{ url_for('warehouses.edit', id=w.id) }}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-pencil me-1"></i>Editar
+          </a>
+          <form method="POST" action="{{ url_for('warehouses.delete', id=w.id) }}" class="d-inline"
+                onsubmit="return confirm('¿Eliminar este almacén?')">
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="col-12 text-center text-muted py-5">Sin almacenes registrados.</div>
+{% endfor %}
+</div>
+{% endblock %}
